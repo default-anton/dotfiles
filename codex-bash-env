@@ -1,0 +1,20 @@
+# Codex starts non-interactive Bash shells, so prompt hooks never run.
+# Child shells inherit the resolved environment without re-running this file.
+unset BASH_ENV
+
+_codex_load_project_env() {
+  local changes
+  if [[ -x /opt/homebrew/bin/mise ]] && changes=$(/opt/homebrew/bin/mise env -s bash); then
+    eval "$changes"
+  fi
+  if [[ -x /opt/homebrew/bin/direnv ]] && changes=$(/opt/homebrew/bin/direnv export bash); then
+    eval "$changes"
+  fi
+}
+
+if [[ ${CODEX_ENV_DEBUG:-} == 1 ]]; then
+  _codex_load_project_env
+else
+  _codex_load_project_env >/dev/null 2>&1
+fi
+unset -f _codex_load_project_env
