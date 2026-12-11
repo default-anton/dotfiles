@@ -9,7 +9,6 @@ alias coa="CODEX_HOME=$HOME/.codex-api codex"
 alias r=bin/rails
 alias ahaupdate='pnpm install --frozen-lockfile && pnpm rebuild --pending && bundle install && bin/rails db:migrate'
 pi() { mise -q exec node@24 -- "$(mise -q which pi)" "$@"; }
-codex() { mise -q exec node@24 -- "$(mise -q which codex)" "$@"; }
 createbr() {
   if (( $# != 1 )); then
     echo "Usage: createbr <Aha! record>" >&2

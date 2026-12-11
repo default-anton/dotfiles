@@ -40,10 +40,6 @@ case "$tool" in
     mise use --global "worktrunk@${version}"
     mise prune --tools worktrunk
     ;;
-  codex)
-    mise use --global "npm:@openai/codex@${version}"
-    mise prune --tools "npm:@openai/codex"
-    ;;
   *)
     echo "Usage: update {pi|herdr|worktrunk|codex} [version]"
     exit 1
