@@ -5,7 +5,7 @@ description: Review code changes—PRs, branches, commits, or uncommitted diffs.
 
 # Code review
 
-Focus on what matters most in a mature codebase. Skip style nitpicks and things CI already catches—look for real risks and long-term cost.
+Focus on what matters most in a mature codebase. Skip style nitpicks, pre-existing issues unrelated to the change, and things CI already catches—look for real risks and long-term cost.
 
 ## What to look for
 
