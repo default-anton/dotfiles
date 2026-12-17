@@ -12,17 +12,16 @@ Focus on what matters most in a mature codebase. Skip style nitpicks, pre-existi
 - **Breakage:** Does this break existing behavior or callers—directly or indirectly? Are there breaking changes that don't need to be breaking?
 - **Fit and hard-to-undo changes:** Does the code live in the right place and match how the codebase already solves this? Watch for unnecessary tangling between unrelated parts or duplicating existing patterns. Scrutinize changes that are hard to reverse later, like database schemas, public APIs, or stored data formats.
 - **Production behavior:** Think past the happy path. Check what happens on failures, retries, concurrent requests, rolling deploys (old and new code running side by side), and real data sizes. If it breaks in production, will it be clear why?
-- **Clarity and simplicity:** Is this the simplest solution that fits, without over-engineering? Are names accurate and clear? Will someone reading this later understand both what it does and why, without the author's context?
+- **Clarity and simplicity:** Is this the simplest solution that fits—in both production code and tests? Look for what can be cut: checks for things already guaranteed upstream, dead conditions, over-engineering, and bloated or redundant tests. Are names accurate and clear? Will someone reading this later understand both what it does and why, without the author's context?
 
 ## Reporting bar
 
 Clean code is a normal outcome. If nothing clears the bar below, say it looks good and stop—do not hunt for filler or theoretical concerns to prove you reviewed thoroughly.
 
-Only report a finding if it clears all three checks:
+Only report a finding if it is **new to this change** (not a pre-existing limitation or a baseline assumption shared across the codebase) and clears the bar for its kind:
 
-- **Plausible trigger:** It can actually happen in normal usage or production without a contrived chain of simultaneous events. If stating how it happens in one plain sentence sounds strained, drop it.
-- **Material impact:** It causes real breakage, security exposure, bad data, or meaningful long-term cost.
-- **New to this change:** Introduced or worsened by this diff—not a pre-existing limitation or a baseline assumption shared across the codebase.
+- **Bugs and runtime risks:** Must have a **plausible trigger** (happens in normal usage or production without a contrived chain of simultaneous events—if stating it in one plain sentence sounds strained, drop it) and **material impact** (breakage, security exposure, or bad data).
+- **Design, clarity, and unnecessary code:** Must carry **meaningful long-term cost** (e.g., hard-to-undo schema/API, tangling, misleading names) or a **concrete cut/simplification** in logic or tests—not vague style preferences.
 
 ## Wide-impact changes
 
