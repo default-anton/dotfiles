@@ -7,6 +7,12 @@ description: Review code changes—PRs, branches, commits, or uncommitted diffs.
 
 Focus on what matters most in a mature codebase. Skip style nitpicks, pre-existing issues unrelated to the change, and things CI already catches—look for real risks and long-term cost.
 
+## How to review
+
+- **Fan out when scope warrants it:** For multi-area changes (multiple subsystems or a large diff) or wide-impact edits (a shared helper, base class, schema, or public interface), split investigation across parallel subagents by area or usage slice instead of skimming everything in one context. Skip fan-out on small, localized diffs.
+- **Trace to where it's actually enforced:** Don't stop at the first plausible layer—a helper name, a permission rule, or the happy path. Follow new assumptions, guards, and descriptions to the code that actually enforces or uses them, and check how new conditions behave on missing, partial, or stale inputs.
+- **Challenge findings before handoff:** When you have candidate findings, pass them to a fresh skeptical subagent (without your investigation trail) to verify each one against the codebase and judge whether it clears the reporting bar below. Drop any that don't.
+
 ## What to look for
 
 - **Breakage:** Does this break existing behavior or callers—directly or indirectly? Are there breaking changes that don't need to be breaking?
@@ -18,11 +24,7 @@ Focus on what matters most in a mature codebase. Skip style nitpicks, pre-existi
 
 Clean code is a normal outcome. If nothing clears the bar below, say it looks good and stop—do not hunt for filler or theoretical concerns to prove you reviewed thoroughly.
 
-Only report a finding if it is **new to this change** (not a pre-existing limitation or a baseline assumption shared across the codebase) and clears the bar for its kind:
+Only report a finding if it is **new to this change** (check sibling code paths and existing callers—do not flag a pre-existing limitation or baseline assumption shared across the codebase) and clears the bar for its kind:
 
-- **Bugs and runtime risks:** Must have a **plausible trigger** (happens in normal usage or production without a contrived chain of simultaneous events—if stating it in one plain sentence sounds strained, drop it) and **material impact** (breakage, security exposure, or bad data).
+- **Bugs and runtime risks:** Must have a **plausible trigger** (happens in normal usage or production without a contrived chain of simultaneous events—if stating it in one plain sentence sounds strained, drop it) and **material impact** (real breakage, security exposure, or bad data—not a benign internal side effect).
 - **Design, clarity, and unnecessary code:** Must carry **meaningful long-term cost** (e.g., hard-to-undo schema/API, tangling, misleading names) or a **concrete cut/simplification** in logic or tests—not vague style preferences.
-
-## Wide-impact changes
-
-When a change could ripple across the codebase—for example, editing a widely used helper or shared abstraction, a base class, a schema, or a model's default scope—don't sample a few usages and guess. Fan out with parallel subagents to trace all usages and affected code paths thoroughly and make sure nothing is silently broken.
