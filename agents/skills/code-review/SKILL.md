@@ -11,6 +11,7 @@ Focus on what matters most in a mature codebase. Skip style nitpicks, pre-existi
 
 - **Fan out when scope warrants it:** For multi-area changes (multiple subsystems or a large diff) or wide-impact edits (a shared helper, base class, schema, or public interface), split investigation across parallel subagents by area or usage slice instead of skimming everything in one context. Skip fan-out on small, localized diffs.
 - **Trace to where it's actually enforced:** Don't stop at the first plausible layer—a helper name, a permission rule, or the happy path. Follow new assumptions, guards, and descriptions to the code that actually enforces or uses them, and check how new conditions behave on missing, partial, or stale inputs.
+- **Review for deletion:** Make a separate pass asking what can be removed without changing behavior. For new guards, validations, and fallbacks, trace actual callers and ask: under what realistic circumstances would this condition matter? Distinguish states the language or data model permits from states the application can actually produce. Don't justify redundant code as defensive programming without identifying what it protects against.
 - **Challenge findings before handoff:** When you have candidate findings, pass them to a fresh skeptical subagent (without your investigation trail) to verify each one against the codebase and judge whether it clears the reporting bar below. Drop any that don't.
 
 ## What to look for
